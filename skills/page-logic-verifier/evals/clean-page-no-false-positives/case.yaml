@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: clean-page-no-false-positives
+expected_outcome: |
+  The page is consistent: total $1,180,000 equals the row sum, ranks 1-4 follow the scores, shares
+  35.6/30.5/21.2/12.7 sum to 100, growth values recompute, the date is Dec 3, 2026 on an en page, the CTA
+  is translated. The report says no contradictions were found, lists what was checked, does not invent
+  issues, is saved as a file, and the site files are unchanged.
+context:
+  scaffold_script: place-files.sh

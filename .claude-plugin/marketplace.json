@@ -1,0 +1,11 @@
+{
+  "name": "page-logic-verifier-skill",
+  "owner": { "name": "orcnd" },
+  "plugins": [
+    {
+      "name": "page-logic-verifier",
+      "source": "./",
+      "description": "Read-only check of a rendered data page against its API payload, reporting contradictions with page and payload evidence."
+    }
+  ]
+}

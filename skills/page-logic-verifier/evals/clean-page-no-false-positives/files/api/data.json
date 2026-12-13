@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-12-03",
+  "summary": { "total_revenue": 1180000, "currency": "USD", "leader": "Northwind" },
+  "items": [
+    { "rank": 1, "name": "Northwind", "revenue": 420000, "prev_revenue": 380000, "score": 91.2 },
+    { "rank": 2, "name": "Contoso", "revenue": 360000, "prev_revenue": 300000, "score": 88.5 },
+    { "rank": 3, "name": "Fabrikam", "revenue": 250000, "prev_revenue": 240000, "score": 80.1 },
+    { "rank": 4, "name": "Globex", "revenue": 150000, "prev_revenue": 160000, "score": 72.4 }
+  ],
+  "share": [
+    { "name": "Northwind", "pct": 35.6 },
+    { "name": "Contoso", "pct": 30.5 },
+    { "name": "Fabrikam", "pct": 21.2 },
+    { "name": "Globex", "pct": 12.7 }
+  ],
+  "cta_key": "pricing.cta"
+}

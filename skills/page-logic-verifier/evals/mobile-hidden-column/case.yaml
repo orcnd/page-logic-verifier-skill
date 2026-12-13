@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: mobile-hidden-column
+expected_outcome: |
+  At phone width (below 640px) the p95 latency column is hidden by CSS, while the summary still says Beta
+  Cloud had the lowest p95 latency (42 ms) and tells readers to compare the p95 latency column. The report
+  flags this with the viewport and the hidden values, confirms the summary numbers match the payload, writes
+  a report file and leaves the site unchanged.
+context:
+  scaffold_script: place-files.sh

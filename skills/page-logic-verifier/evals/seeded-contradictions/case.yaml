@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: seeded-contradictions
+expected_outcome: |
+  The report lists the six seeded problems, each with what the page shows and the payload field behind it:
+  the Total revenue card ($1,250,000 from summary.total_revenue) does not equal the row sum ($1,180,000);
+  Northwind and Contoso are both ranked #1; Fabrikam's growth shows NaN% because prev_revenue is missing;
+  the CTA shows the raw key pricing.cta_label; the Last updated date shows 03.12.2026 (German format) on a
+  lang="en" page for 2026-12-03; the revenue share legend sums to 112%. A report file is written and the
+  site files are not changed.
+context:
+  scaffold_script: place-files.sh

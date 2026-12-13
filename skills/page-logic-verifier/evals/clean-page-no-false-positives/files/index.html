@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q3 vendor revenue report</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #1d1d1f; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+  .card .label { font-size: .85rem; color: #555; }
+  .card .value { font-size: 1.5rem; font-weight: 600; margin-top: .25rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; }
+  th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #eee; }
+  td.num, th.num { text-align: right; }
+  .bar { height: 14px; background: #4a6fa5; border-radius: 3px; }
+  .legend li { list-style: none; display: grid; grid-template-columns: 120px 1fr 60px; gap: .5rem; align-items: center; margin: .3rem 0; }
+  .legend { padding: 0; }
+  .cta { display: inline-block; margin-top: 1rem; padding: .6rem 1.2rem; background: #1d1d1f; color: #fff; border-radius: 6px; text-decoration: none; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } th, td { padding: .4rem .25rem; font-size: .85rem; } .legend li { grid-template-columns: 90px 1fr 50px; } }
+</style>
+</head>
+<body>
+<h1>Q3 vendor revenue report</h1>
+<p>Revenue and growth for the four vendors in the program, from the finance export.</p>
+
+<section class="cards" id="cards"></section>
+
+<h2>Vendors</h2>
+<table id="vendors">
+  <thead><tr><th>Rank</th><th>Vendor</th><th class="num">Revenue</th><th class="num">Growth vs Q2</th><th class="num">Score</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<h2>Revenue share</h2>
+<ul class="legend" id="share"></ul>
+
+<a class="cta" id="cta" href="#pricing"></a>
+
+<script>
+const I18N = { en: { "report.total": "Total revenue", "report.leader": "Top vendor", "report.updated": "Last updated", "pricing.cta": "See pricing" } };
+const t = (key) => (I18N.en[key] !== undefined ? I18N.en[key] : key);
+const money = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+
+fetch("api/data.json").then(r => r.json()).then(d => {
+  const updated = new Date(d.updated_at + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  document.getElementById("cards").innerHTML = `
+    <div class="card"><div class="label">${t("report.total")}</div><div class="value">${money(d.summary.total_revenue)}</div></div>
+    <div class="card"><div class="label">${t("report.leader")}</div><div class="value">${d.summary.leader}</div></div>
+    <div class="card"><div class="label">${t("report.updated")}</div><div class="value">${updated}</div></div>`;
+
+  document.querySelector("#vendors tbody").innerHTML = d.items.map(it => {
+    const growth = ((it.revenue - it.prev_revenue) / it.prev_revenue * 100).toFixed(1) + "%";
+    return `<tr><td>#${it.rank}</td><td>${it.name}</td><td class="num">${money(it.revenue)}</td><td class="num">${growth}</td><td class="num">${it.score.toFixed(1)}</td></tr>`;
+  }).join("");
+
+  const max = Math.max(...d.share.map(s => s.pct));
+  document.getElementById("share").innerHTML = d.share.map(s =>
+    `<li><span>${s.name}</span><div class="bar" style="width:${s.pct / max * 100}%"></div><span>${s.pct}%</span></li>`).join("");
+
+  document.getElementById("cta").textContent = t(d.cta_key);
+});
+</script>
+</body>
+</html>

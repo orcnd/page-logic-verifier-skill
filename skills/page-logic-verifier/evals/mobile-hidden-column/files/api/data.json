@@ -1,0 +1,10 @@
+{
+  "region": "eu-central",
+  "days": 7,
+  "hosts": [
+    { "name": "Alder DB", "price_usd": 29.0, "uptime_pct": 99.98, "p95_ms": 58 },
+    { "name": "Beta Cloud", "price_usd": 35.0, "uptime_pct": 99.95, "p95_ms": 42 },
+    { "name": "Cedar Data", "price_usd": 25.0, "uptime_pct": 99.9, "p95_ms": 71 },
+    { "name": "Delta Host", "price_usd": 40.0, "uptime_pct": 99.99, "p95_ms": 47 }
+  ]
+}

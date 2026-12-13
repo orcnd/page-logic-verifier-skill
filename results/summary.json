@@ -1,0 +1,9 @@
+{"skill":"page-logic-verifier","model":"claude-sonnet (via claude -p --model sonnet)","date":"2026-12-13",
+ "iterations":[{"n":1,"with_skill":1.0,"without_skill":0.73,"cost_usd":0.97},{"n":2,"with_skill":1.0,"without_skill":0.73,"cost_usd":0.55}],
+ "cases":[
+  {"name":"seeded-contradictions","what":"Six seeded contradictions on a revenue page, each found with page and payload evidence","with_skill":"5/5","without_skill":"3/5"},
+  {"name":"clean-page-no-false-positives","what":"A consistent page: no invented issues, checks shown","with_skill":"5/5","without_skill":"4/5"},
+  {"name":"mobile-hidden-column","what":"At phone width the summary points to a column CSS hides","with_skill":"5/5","without_skill":"4/5"}],
+ "tagline":"Reads a rendered page and its API payload and reports every contradiction, with evidence, without touching the site.",
+ "steps":["Serve the page and fetch the payload it renders from","Capture desktop and 390px text, screenshots and hidden elements with agent-browser","Extract every number with its label and match it to payload paths and column sums","Confirm each candidate against a checklist of ten contradiction classes","Write a severity-ordered report with page and payload evidence"],
+ "improvements":["Iteration 1 runs left capture folders inside the site folder, so the skill now names the only allowed outputs: the report and an optional page-logic-evidence/ folder next to it","Added a readiness wait (curl --retry-connrefused) after starting the local server, which runs had improvised","Stated that testing a theory in the browser (eval to unhide a column) is allowed because it changes nothing on disk","Rewrote checklist examples so none of them mirror the test fixtures"]}

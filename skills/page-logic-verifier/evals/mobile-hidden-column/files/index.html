@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed Postgres hosts compared</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #1d1d1f; }
+  .summary { background: #f4f6fa; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #eee; }
+  td.num, th.num { text-align: right; }
+  @media (max-width: 640px) {
+    .col-p95 { display: none; }
+    body { margin: 1rem auto; }
+  }
+</style>
+</head>
+<body>
+<h1>Managed Postgres hosts compared</h1>
+<p>We ran the same read-heavy workload against four managed Postgres plans in the same region for seven days.</p>
+
+<div class="summary" id="summary"></div>
+
+<table id="hosts">
+  <thead><tr><th>Host</th><th class="num">Price / month</th><th class="num">Uptime</th><th class="num col-p95">p95 latency</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<script>
+const usd = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+fetch("api/data.json").then(r => r.json()).then(d => {
+  const fastest = d.hosts.reduce((a, b) => (b.p95_ms < a.p95_ms ? b : a));
+  const slowest = d.hosts.reduce((a, b) => (b.p95_ms > a.p95_ms ? b : a));
+  document.getElementById("summary").innerHTML =
+    `<strong>Summary.</strong> ${fastest.name} had the lowest p95 latency (${fastest.p95_ms} ms), ` +
+    `${slowest.p95_ms - fastest.p95_ms} ms ahead of ${slowest.name}. Compare the p95 latency column in the table below before you pick a plan.`;
+  document.querySelector("#hosts tbody").innerHTML = d.hosts.map(h =>
+    `<tr><td>${h.name}</td><td class="num">${usd(h.price_usd)}</td><td class="num">${h.uptime_pct.toFixed(2)}%</td><td class="num col-p95">${h.p95_ms} ms</td></tr>`).join("");
+});
+</script>
+</body>
+</html>

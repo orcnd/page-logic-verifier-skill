@@ -1,0 +1,9 @@
+{
+  "name": "page-logic-verifier",
+  "version": "0.1.0",
+  "description": "Read-only check of a rendered data page against its API payload: totals, ranks, shares, NaN, raw i18n keys, locale formats, mobile-hidden content and copy that contradicts the numbers.",
+  "author": { "name": "orcnd" },
+  "license": "MIT",
+  "repository": "https://github.com/orcnd/page-logic-verifier-skill",
+  "keywords": ["qa", "verification", "dashboard", "i18n", "agent-browser", "skill", "data-consistency"]
+}
