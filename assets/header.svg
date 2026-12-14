@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="page-logic-verifier: traces every number on the page back to its data and flags what does not connect">
+  <style>
+    .sans{font-family:ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .flow{stroke-dasharray:14 520;animation:run 3.2s linear infinite}
+    @keyframes run{from{stroke-dashoffset:534}to{stroke-dashoffset:0}}
+    .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+    @keyframes ping{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(1.7);opacity:0}}
+    @media (prefers-reduced-motion:reduce){.flow,.ping{animation:none}.flow{stroke-dasharray:none;opacity:0}.ping{opacity:0}}
+  </style>
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#4f7aa1" stroke-width="1" opacity=".35"/>
+    </pattern>
+    <clipPath id="c"><rect width="1280" height="400" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1280" height="400" fill="#0e3458"/>
+    <rect width="1280" height="400" fill="url(#g)"/>
+  </g>
+  <rect x="14" y="14" width="1252" height="372" rx="18" fill="none" stroke="#9dbbd4" stroke-opacity=".45" stroke-width="1.5"/>
+
+  <!-- logo -->
+  <g transform="translate(64 64) scale(.75)">
+  <rect width="128" height="128" rx="26" fill="#0e3458" stroke="#9dbbd4" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M32 10V118M64 10V118M96 10V118M10 32H118M10 64H118M10 96H118" stroke="#4f7aa1" stroke-width="1.5" opacity=".6"/>
+  <path d="M28 40H100" stroke="#eef5fb" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="28" cy="40" r="10" fill="#eef5fb"/><circle cx="100" cy="40" r="10" fill="#eef5fb"/>
+  <path d="M28 88H38M90 88H100" stroke="#f5b83d" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="28" cy="88" r="10" fill="#f5b83d"/><circle cx="100" cy="88" r="10" fill="#f5b83d"/>
+  <circle cx="64" cy="88" r="11" fill="none" stroke="#f5b83d" stroke-width="6"/>
+  </g>
+
+  <text x="64" y="232" class="mono" font-size="50" font-weight="600" fill="#eef5fb">page-logic-verifier</text>
+  <text x="66" y="278" class="sans" font-size="23" fill="#eef5fb">Traces every number on the page back to its data.</text>
+  <text x="66" y="310" class="sans" font-size="23" fill="#9dbbd4">Flags each one that does not connect. Never edits the site.</text>
+  <text x="66" y="352" class="mono" font-size="13" letter-spacing="2" fill="#9dbbd4">A CLAUDE SKILL  ·  READ-ONLY  ·  MIT</text>
+
+  <!-- illustration: page wired to payload -->
+  <text x="752" y="62" class="mono" font-size="13" letter-spacing="2" fill="#9dbbd4">PAGE</text>
+  <rect x="752" y="74" width="218" height="262" rx="8" fill="#0e3458" stroke="#eef5fb" stroke-width="2"/>
+  <rect x="770" y="92" width="182" height="46" rx="5" fill="none" stroke="#9dbbd4" stroke-width="1.5"/>
+  <text x="782" y="121" class="sans" font-size="15" fill="#9dbbd4">Total</text>
+  <text x="940" y="121" class="mono" font-size="17" font-weight="600" fill="#eef5fb" text-anchor="end">1,240</text>
+  <g class="mono" font-size="15" fill="#eef5fb">
+    <rect x="770" y="160" width="80" height="8" rx="4" fill="#4f7aa1"/><text x="940" y="169" text-anchor="end">410</text>
+    <rect x="770" y="192" width="64" height="8" rx="4" fill="#4f7aa1"/><text x="940" y="201" text-anchor="end">380</text>
+    <rect x="770" y="224" width="96" height="8" rx="4" fill="#4f7aa1"/><text x="940" y="233" text-anchor="end">450</text>
+  </g>
+  <line x1="770" y1="256" x2="952" y2="256" stroke="#4f7aa1"/>
+  <text x="782" y="300" class="sans" font-size="15" fill="#9dbbd4">Shares</text>
+  <text x="940" y="300" class="mono" font-size="17" font-weight="600" fill="#f5b83d" text-anchor="end">112%</text>
+
+  <text x="1074" y="62" class="mono" font-size="13" letter-spacing="2" fill="#9dbbd4">PAYLOAD</text>
+  <rect x="1074" y="74" width="150" height="262" rx="8" fill="#0e3458" stroke="#eef5fb" stroke-width="2"/>
+  <g class="mono" font-size="14" fill="#9dbbd4">
+    <text x="1090" y="121">sum 1240</text>
+    <text x="1090" y="169">rows[0] 410</text>
+    <text x="1090" y="201">rows[1] 380</text>
+    <text x="1090" y="233">rows[2] 450</text>
+    <text x="1090" y="300">shares 100</text>
+  </g>
+
+  <!-- closed traces -->
+  <g fill="none" stroke="#eef5fb" stroke-width="2.5" stroke-linecap="round">
+    <path d="M952 116H1080"/>
+    <path d="M952 164H1080"/>
+    <path d="M952 196H1080"/>
+    <path d="M952 228H1080"/>
+  </g>
+  <g fill="#eef5fb"><circle cx="952" cy="116" r="4"/><circle cx="1080" cy="116" r="4"/><circle cx="952" cy="164" r="4"/><circle cx="1080" cy="164" r="4"/><circle cx="952" cy="196" r="4"/><circle cx="1080" cy="196" r="4"/><circle cx="952" cy="228" r="4"/><circle cx="1080" cy="228" r="4"/></g>
+  <!-- current running along a closed trace -->
+  <path class="flow" d="M952 228H1080" fill="none" stroke="#f5b83d" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- open trace -->
+  <g fill="none" stroke="#f5b83d" stroke-width="2.5" stroke-linecap="round">
+    <path d="M952 295H998"/>
+    <path d="M1036 295H1080"/>
+  </g>
+  <circle cx="952" cy="295" r="4" fill="#f5b83d"/><circle cx="1080" cy="295" r="4" fill="#f5b83d"/>
+  <circle cx="1017" cy="295" r="13" fill="none" stroke="#f5b83d" stroke-width="2.5"/>
+  <circle class="ping" cx="1017" cy="295" r="13" fill="none" stroke="#f5b83d" stroke-width="2"/>
+  <text x="1017" y="330" class="mono" font-size="12" fill="#f5b83d" text-anchor="middle">open</text>
+</svg>

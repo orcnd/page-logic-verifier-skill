@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="How the trace works: serve and fetch, capture, extract, confirm, report">
+  <style>.sans{font-family:ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+  <defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#4f7aa1" stroke-width="1" opacity=".3"/></pattern>
+  <clipPath id="c"><rect width="1200" height="430" rx="22"/></clipPath></defs>
+  <g clip-path="url(#c)"><rect width="1200" height="430" fill="#0e3458"/><rect width="1200" height="430" fill="url(#g)"/></g>
+
+<text x="40" y="52" class="mono" font-size="14" letter-spacing="2" fill="#9dbbd4">HOW THE TRACE RUNS</text>
+<text x="40" y="84" class="sans" font-size="24" font-weight="600" fill="#eef5fb">Five stations, one wire. Nothing on disk changes except the report.</text>
+<path d="M40 194H1140" stroke="#eef5fb" stroke-width="3"/>
+<rect x="40" y="160" width="196" height="68" rx="10" fill="#0e3458" stroke="#eef5fb" stroke-width="2.5"/>
+<circle cx="70" cy="194" r="15" fill="#eef5fb"/><text x="70" y="199" class="mono" font-size="15" font-weight="700" fill="#0e3458" text-anchor="middle">1</text>
+<text x="96" y="201" class="sans" font-size="19" font-weight="600" fill="#eef5fb">Serve + fetch</text>
+<path d="M138.0 228V252" stroke="#4f7aa1" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="46" y="280" class="sans" font-size="15" fill="#9dbbd4">Serves a folder on a</text>
+<text x="46" y="304" class="sans" font-size="15" fill="#9dbbd4">free port if needed.</text>
+<text x="46" y="328" class="sans" font-size="15" fill="#9dbbd4">curl saves the payload.</text>
+<rect x="266" y="160" width="196" height="68" rx="10" fill="#0e3458" stroke="#eef5fb" stroke-width="2.5"/>
+<circle cx="296" cy="194" r="15" fill="#eef5fb"/><text x="296" y="199" class="mono" font-size="15" font-weight="700" fill="#0e3458" text-anchor="middle">2</text>
+<text x="322" y="201" class="sans" font-size="19" font-weight="600" fill="#eef5fb">Capture</text>
+<path d="M364.0 228V252" stroke="#4f7aa1" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="272" y="280" class="sans" font-size="15" fill="#9dbbd4">capture.sh opens the page</text>
+<text x="272" y="304" class="sans" font-size="15" fill="#9dbbd4">at 1280px and 390px.</text>
+<text x="272" y="328" class="sans" font-size="15" fill="#9dbbd4">Text, screenshots, hidden</text>
+<text x="272" y="352" class="sans" font-size="15" fill="#9dbbd4">elements, console errors.</text>
+<rect x="492" y="160" width="196" height="68" rx="10" fill="#0e3458" stroke="#eef5fb" stroke-width="2.5"/>
+<circle cx="522" cy="194" r="15" fill="#eef5fb"/><text x="522" y="199" class="mono" font-size="15" font-weight="700" fill="#0e3458" text-anchor="middle">3</text>
+<text x="548" y="201" class="sans" font-size="19" font-weight="600" fill="#eef5fb">Extract</text>
+<path d="M590.0 228V252" stroke="#4f7aa1" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="498" y="280" class="sans" font-size="15" fill="#9dbbd4">extract_numbers.py pairs</text>
+<text x="498" y="304" class="sans" font-size="15" fill="#9dbbd4">each number with its label</text>
+<text x="498" y="328" class="sans" font-size="15" fill="#9dbbd4">and payload path. Sums</text>
+<text x="498" y="352" class="sans" font-size="15" fill="#9dbbd4">columns. Flags candidates.</text>
+<rect x="718" y="160" width="196" height="68" rx="10" fill="#0e3458" stroke="#eef5fb" stroke-width="2.5"/>
+<circle cx="748" cy="194" r="15" fill="#eef5fb"/><text x="748" y="199" class="mono" font-size="15" font-weight="700" fill="#0e3458" text-anchor="middle">4</text>
+<text x="774" y="201" class="sans" font-size="19" font-weight="600" fill="#eef5fb">Confirm</text>
+<path d="M816.0 228V252" stroke="#4f7aa1" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="724" y="280" class="sans" font-size="15" fill="#9dbbd4">Ten classes in</text>
+<text x="724" y="304" class="sans" font-size="15" fill="#9dbbd4">checklist.md. Each needs</text>
+<text x="724" y="328" class="sans" font-size="15" fill="#9dbbd4">page and payload proof.</text>
+<text x="724" y="352" class="sans" font-size="15" fill="#9dbbd4">No proof, no finding.</text>
+<rect x="944" y="160" width="196" height="68" rx="10" fill="#0e3458" stroke="#f5b83d" stroke-width="2.5"/>
+<circle cx="974" cy="194" r="15" fill="#f5b83d"/><text x="974" y="199" class="mono" font-size="15" font-weight="700" fill="#0e3458" text-anchor="middle">5</text>
+<text x="1000" y="201" class="sans" font-size="19" font-weight="600" fill="#eef5fb">Report</text>
+<path d="M1042.0 228V252" stroke="#4f7aa1" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="950" y="280" class="sans" font-size="15" fill="#9dbbd4">page-logic-report.md,</text>
+<text x="950" y="304" class="sans" font-size="15" fill="#9dbbd4">ordered by severity.</text>
+<text x="950" y="328" class="sans" font-size="15" fill="#9dbbd4">Stops the server and</text>
+<text x="950" y="352" class="sans" font-size="15" fill="#9dbbd4">browser it started.</text>
+<text x="40" y="400" class="mono" font-size="13" fill="#9dbbd4">Captures go to a temp dir. The site folder stays byte-for-byte the same.</text>
+</svg>
